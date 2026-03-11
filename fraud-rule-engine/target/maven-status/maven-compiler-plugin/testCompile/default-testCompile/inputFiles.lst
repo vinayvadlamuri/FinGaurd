@@ -1,0 +1,13 @@
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/controller/FraudRuleControllerTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/rules/VelocityRuleTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/controller/EvaluationControllerTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/rules/OffHoursRuleTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/rules/RoundNumberRuleTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/FraudRuleEngineApplicationTests.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/service/RuleEngineServiceUnitTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/rules/HighAmountRuleTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/service/RuleEngineServiceIntegrationTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/rules/DuplicateRuleTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/controller/FraudAlertControllerTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/service/AlertServiceIntegrationTest.java
+/Users/vinayvadlamuri/IdeaProjects/Project001/fraud-rule-engine/src/test/java/com/fintech/fraud/service/RuleManagementServiceIntegrationTest.java

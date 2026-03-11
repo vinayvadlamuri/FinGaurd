@@ -1,0 +1,40 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: statements_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    ports:
+      - "8082:8082"
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/statements_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+      STORAGE_PATH: /app/storage
+      TOKEN_SECRET: change-me-in-production-use-a-very-long-secret-key
+      DEFAULT_EXPIRY_MINUTES: "60"
+      MAX_EXPIRY_MINUTES: "1440"
+    volumes:
+      - statement_files:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  statement_files:

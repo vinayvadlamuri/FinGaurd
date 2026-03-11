@@ -1,0 +1,115 @@
+version: "3.9"
+
+# Root-level compose file — starts the entire Project001 stack.
+# Usage:  docker-compose up --build
+#
+# Individual services can still be started in isolation with their own
+# docker-compose.yml files inside each sub-directory.
+
+services:
+
+  # ── PostgreSQL databases ────────────────────────────────────────────────────
+
+  txn-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: transactions_db
+    volumes:
+      - txn_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  fraud-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: fraud_db
+    volumes:
+      - fraud_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  file-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: statements_db
+    volumes:
+      - file_postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Application services ────────────────────────────────────────────────────
+
+  transaction-aggregation-api:
+    build: ./transaction-aggregation-api
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: jdbc:postgresql://txn-db:5432/transactions_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+    depends_on:
+      txn-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  fraud-rule-engine:
+    build: ./fraud-rule-engine
+    ports:
+      - "8081:8081"
+    environment:
+      DATABASE_URL: jdbc:postgresql://fraud-db:5432/fraud_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+      HIGH_AMOUNT_THRESHOLD: "10000.0"
+      VELOCITY_MAX_TRANSACTIONS: "10"
+      VELOCITY_WINDOW_MINUTES: "60"
+    depends_on:
+      fraud-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  secure-file-delivery:
+    build: ./secure-file-delivery
+    ports:
+      - "8082:8082"
+    environment:
+      DATABASE_URL: jdbc:postgresql://file-db:5432/statements_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+      STORAGE_PATH: /app/storage
+      TOKEN_SECRET: change-me-in-production-use-a-very-long-secret-key
+      DEFAULT_EXPIRY_MINUTES: "60"
+      MAX_EXPIRY_MINUTES: "1440"
+    volumes:
+      - statement_files:/app/storage
+    depends_on:
+      file-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  txn_postgres_data:
+  fraud_postgres_data:
+  file_postgres_data:
+  statement_files:

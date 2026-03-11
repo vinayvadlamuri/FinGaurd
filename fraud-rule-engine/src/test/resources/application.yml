@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:frauddb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+  flyway:
+    enabled: false
+
+fraud:
+  rules:
+    high-amount-threshold: 10000.0
+    velocity-window-minutes: 60
+    velocity-max-transactions: 10
+    round-number-threshold: 500.0
+    off-hours-start: 0
+    off-hours-end: 5
+    off-hours-amount-threshold: 1000.0
+    duplicate-window-minutes: 5
+    score-flag-threshold: 50.0

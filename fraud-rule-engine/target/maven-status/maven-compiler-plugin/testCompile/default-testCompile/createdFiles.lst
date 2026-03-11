@@ -1,0 +1,9 @@
+com/fintech/fraud/service/RuleEngineServiceUnitTest$1.class
+com/fintech/fraud/FraudRuleEngineApplicationTests.class
+com/fintech/fraud/service/RuleEngineServiceUnitTest.class
+com/fintech/fraud/service/RuleEngineServiceUnitTest$2.class
+com/fintech/fraud/service/RuleEngineServiceIntegrationTest.class
+com/fintech/fraud/controller/EvaluationControllerTest.class
+com/fintech/fraud/rules/VelocityRuleTest.class
+com/fintech/fraud/controller/FraudRuleControllerTest.class
+com/fintech/fraud/rules/HighAmountRuleTest.class

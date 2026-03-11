@@ -1,0 +1,9 @@
+com/fintech/delivery/service/StatementServiceIntegrationTest.class
+com/fintech/delivery/service/TokenServiceExtendedTest.class
+com/fintech/delivery/config/DeliveryPropertiesTest.class
+com/fintech/delivery/service/TokenServiceExtendedTest$SecretKeyHelper.class
+com/fintech/delivery/service/StatementServiceTest.class
+com/fintech/delivery/exception/GlobalExceptionHandlerTest.class
+com/fintech/delivery/config/AppStartupRunnerTest.class
+com/fintech/delivery/service/StorageServiceTest.class
+com/fintech/delivery/controller/DownloadControllerTest.class
