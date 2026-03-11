@@ -1,4 +1,4 @@
-# 🛡️ AegisFin — Microservices Financial Platform
+# 🛡️ FinGaurd — Microservices Financial Platform
 
 > A production-ready fintech microservices platform built with **Spring Boot 3.2.3** and **Java 17**, demonstrating transaction aggregation, real-time fraud detection, and secure document delivery.
 
