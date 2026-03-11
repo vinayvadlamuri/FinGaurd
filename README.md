@@ -34,7 +34,7 @@
 
 ## 🌐 Overview
 
-**AegisFin** is composed of three independently deployable microservices, each with its own PostgreSQL database:
+**FinGaurd** is composed of three independently deployable microservices, each with its own PostgreSQL database:
 
 | Service | Port | Database | Responsibility |
 |---|---|---|---|
@@ -56,7 +56,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        AegisFin Platform                        │
+│                        FinGaurd Platform                        │
 │                                                                 │
 │  ┌──────────────────────┐  ┌──────────────────────┐            │
 │  │  transaction-        │  │  fraud-rule-engine   │            │
@@ -93,7 +93,7 @@
 ## 📂 Project Structure
 
 ```
-Project001/
+FinGaurd/
 ├── docker-compose.yml                  # Full stack orchestration (all 3 services + 3 DBs)
 ├── README.md
 │
@@ -174,8 +174,8 @@ This is the recommended way to run the entire platform. One command starts all 3
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/aegisfin.git
-cd aegisfin
+git clone https://github.com/<your-username>/FinGaurd.git
+cd FinGaurd
 
 # 2. Build images and start all services
 docker compose up --build
